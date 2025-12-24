@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Healthy Habits Hub</title>
+<style>
+  body { font-family: Arial; background:#f0f8ff; margin:0; padding:0; color:#333; }
+  header { background:#4caf50; color:white; padding:25px; text-align:center; }
+  header h1 { margin:0; }
+  section { padding:20px; max-width:900px; margin:auto; }
+  h2 { color:#4caf50; margin-bottom:15px; }
+  .challenge { background:#e0f2f1; padding:20px; margin-bottom:20px; border-radius:10px; }
+  .challenge h3 { margin-top:0; }
+  label { display:block; margin:5px 0; cursor:pointer; }
+  input[type="checkbox"] { margin-right:10px; transform:scale(1.2); }
+  .progress-container { background:#ddd; border-radius:20px; overflow:hidden; margin:10px 0; }
+  .progress-bar { height:25px; width:0%; background:#4caf50; text-align:center; color:white; line-height:25px; font-weight:bold; }
+  footer { text-align:center; padding:15px; background:#ddd; margin-top:30px; }
+  .tips { margin-top:15px; padding:15px; background:#fff3e0; border-radius:8px; }
+  iframe { width:100%; border:none; border-radius:10px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Healthy Habits Hub</h1>
+  <p>Track & improve your health habits with evidence-based challenges!</p>
+</header>
+
+<section id="challenges-section">
+  <h2>Weekly Challenges</h2>
+  <div id="challenges-container"></div>
+</section>
+
+<section id="feedback-section">
+  <h2>Feedback & Progress Submission</h2>
+  <iframe src="YOUR_GOOGLE_FORM_EMBED_URL" height="400"></iframe>
+</section>
+
+<section id="summary-section">
+  <h2>Tips & Resources</h2>
+  <div class="tips">
+    <h3>Hydration 💧</h3>
+    <p>Drinking 8 cups of water daily improves focus and energy levels. Track your hydration with the challenge above.</p>
+  </div>
+  <div class="tips">
+    <h3>Sleep 🛌</h3>
+    <p>Consistent 7-8 hours of sleep boosts memory consolidation and mood. Mark your daily sleep goal in the tracker.</p>
+  </div>
+  <div class="tips">
+    <h3>Exercise 🏃‍♂️</h3>
+    <p>15–20 minutes of daily movement increases cardiovascular and mental health. Log it in your challenge tracker.</p>
+  </div>
+  <div class="tips">
+    <h3>Nutrition 🥗</h3>
+    <p>Eating fruits & vegetables daily provides essential vitamins for brain and body function.</p>
+  </div>
+</section>
+
+<footer>
+  Healthy Habits Hub &copy; 2025
+</footer>
+
+<script>
+const challenges = [
+  {name: "Hydration", days: 7},
+  {name: "Sleep", days: 7},
+  {name: "Exercise", days: 7},
+  {name: "Nutrition", days: 7}
+];
+
+const container = document.getElementById("challenges-container");
+
+challenges.forEach(challenge => {
+  const div = document.createElement("div");
+  div.className = "challenge";
+ 
+  const title = document.createElement("h3");
+  title.innerText = challenge.name + " Challenge";
+  div.appendChild(title);
+ 
+  for(let i=1;i<=challenge.days;i++){
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    checkbox.dataset.challenge = challenge.name;
+    checkbox.dataset.day = i;
+    checkbox.addEventListener("change", updateProgress);
+   
+    label.appendChild(checkbox);
+    label.appendChild(document.createTextNode(` Day ${i}`));
+    div.appendChild(label);
+  }
+ 
+  const progressContainer = document.createElement("div");
+  progressContainer.className = "progress-container";
+  const progressBar = document.createElement("div");
+  progressBar.className = "progress-bar";
+  progressBar.innerText = "0%";
+  progressContainer.appendChild(progressBar);
+  div.appendChild(progressContainer);
+ 
+  container.appendChild(div);
+});
+
+function updateProgress(e){
+  const parent = e.target.closest(".challenge");
+  const checkboxes = parent.querySelectorAll('input[type="checkbox"]');
+  const progressBar = parent.querySelector(".progress-bar");
+  let checked = 0;
+  checkboxes.forEach(cb => { if(cb.checked) checked++; });
+  const percent = Math.round((checked/checkboxes.length)*100);
+  progressBar.style.width = percent + "%";
+  progressBar.innerText = percent + "%";
+}
+</script>
+
+</body>
+</html>
